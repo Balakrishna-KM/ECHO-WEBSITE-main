@@ -5,8 +5,8 @@
   "description": "Cinematic editorial portfolio for a video editor and visual storyteller",
   "type": "module",
   "scripts": {
-    "dev": "python3 -m http.server 8080",
-    "start": "python3 -m http.server 8080"
+    "dev": "python -m http.server 5500",
+    "start": "python -m http.server 5500"
   },
   "dependencies": {
     "@fiddle-digital/string-tune": "^1.2.0"

@@ -37,69 +37,87 @@ export const DEFAULT_WORKS = [
   {
     title: "Reels & Shorts",
     subtitle: "Short-Form Social Editing",
-    description: "Vertical edits for social platforms, shaped around strong openings, tight pacing, captions and music synchronisation.",
-    image: "Landing Page Assest/Screenshot 2026-10-20 at 7.46.25\u202fPM.png",
-    src: "Landing Page Assest/Screenshot 2026-10-20 at 7.46.25\u202fPM.png",
-    href: "#aether-ai",
-    stats: "Active Node Engine • Systemic Synthesis • Structural Research",
-    tools: ["React", "TypeScript", "Tailwind CSS", "AI Engine"],
-    deliverables: ["Cognitive Workspace UI", "Active Node Telemetry", "Interactive Reasoning Canvas"]
-  },
+  description: "Vertical edits for social platforms, shaped around strong openings, tight pacing, captions and music synchronisation.",
+  video: "Video Portfolio/4Content Reels/Afrar.mp4",
+  href: "#aether-ai",
+  stats: "Active Node Engine • Systemic Synthesis • Structural Research",
+  tools: ["React", "TypeScript", "Tailwind CSS", "AI Engine"],
+  deliverables: [
+    "Cognitive Workspace UI",
+    "Active Node Telemetry",
+    "Interactive Reasoning Canvas"
+  ]
+},
   {
     title: "YouTube Editing",
-    subtitle: "Creator Videos & Long-Form Content",
-    description: "Long-form creator edits with clear structure, clean cuts, audio balance, titles and platform-ready exports.",
-    image: "Landing Page Assest/Screenshot 2026-10-20 at 7.46.43\u202fPM.png",
-    src: "Landing Page Assest/Screenshot 2026-10-20 at 7.46.43\u202fPM.png",
-    href: "#aether-protocol",
-    stats: "Version 4.5.2 • Monolithic Core Stability • Immediate Deployment",
-    tools: ["Next.js", "TypeScript", "Tailwind CSS", "Figma"],
-    deliverables: ["Briefing Reservation Portal", "Monolithic Design System", "Executive Onboarding Flow"]
-  },
+    subtitle: "Short-Form Social Editing",
+  description: "Vertical edits for social platforms, shaped around strong openings, tight pacing, captions and music synchronisation.",
+  video: "Video Portfolio/1Retention edit/Mainreel2.mp4",
+  href: "#aether-ai",
+  stats: "Active Node Engine • Systemic Synthesis • Structural Research",
+  tools: ["React", "TypeScript", "Tailwind CSS", "AI Engine"],
+  deliverables: [
+    "Cognitive Workspace UI",
+    "Active Node Telemetry",
+    "Interactive Reasoning Canvas"
+  ]
+},
   {
     title: "Cinematic Films",
-    subtitle: "Events, Travel & Lifestyle",
-    description: "Story-led edits built from selected moments, music-led pacing, visual continuity and colour refinement.",
-    image: "Landing Page Assest/Screenshot 2026-10-20 at 7.45.28\u202fPM.png",
-    src: "Landing Page Assest/Screenshot 2026-10-20 at 7.45.28\u202fPM.png",
-    href: "#afterform-s01",
-    stats: "Campaign S01 • Frame Ref: 35mm_Exp_09 • Visual Monograph",
-    tools: ["Next.js", "Tailwind CSS", "Figma", "Lenis Scroll"],
-    deliverables: ["Visual Monograph Experience", "High-Resolution Lookbook", "Seasonal Campaign Direction"]
-  },
+    subtitle: "Short-Form Social Editing",
+  description: "Vertical edits for social platforms, shaped around strong openings, tight pacing, captions and music synchronisation.",
+  video: "Video Portfolio/6Cinematic Reels/4.mp4",
+  href: "#aether-ai",
+  stats: "Active Node Engine • Systemic Synthesis • Structural Research",
+  tools: ["React", "TypeScript", "Tailwind CSS", "AI Engine"],
+  deliverables: [
+    "Cognitive Workspace UI",
+    "Active Node Telemetry",
+    "Interactive Reasoning Canvas"
+  ]
+},
   {
     title: "Motion Graphics",
-    subtitle: "Titles, Transitions & Animated Design",
-    description: "Motion-led titles, lower thirds, transitions and graphic elements that support the video story.",
-    image: "Landing Page Assest/Screenshot 2026-10-20 at 7.45.46\u202fPM.png",
-    src: "Landing Page Assest/Screenshot 2026-10-20 at 7.45.46\u202fPM.png",
-    href: "#afterform-system",
-    stats: "Tokyo Studio • Berlin Lab • Seoul Showroom",
-    tools: ["React", "Tailwind CSS", "Figma", "GSAP"],
-    deliverables: ["Brand Manifesto Landing Page", "Brutalist Lookbook System", "E-Commerce Catalog Layout"]
-  },
+    subtitle: "Short-Form Social Editing",
+  description: "Vertical edits for social platforms, shaped around strong openings, tight pacing, captions and music synchronisation.",
+  video: "Video Portfolio/2Visual Effects reels/4.mp4",
+  href: "#aether-ai",
+  stats: "Active Node Engine • Systemic Synthesis • Structural Research",
+  tools: ["React", "TypeScript", "Tailwind CSS", "AI Engine"],
+  deliverables: [
+    "Cognitive Workspace UI",
+    "Active Node Telemetry",
+    "Interactive Reasoning Canvas"
+  ]
+},
   {
     title: "Promotional Videos",
-    subtitle: "Brand, Product & Event Promotion",
-    description: "Promotional edits for products, services and events, designed to communicate a clear message with visual impact.",
-    image: "Landing Page Assest/Screenshot 2026-10-20 at 7.44.03\u202fPM.png",
-    src: "Landing Page Assest/Screenshot 2026-10-20 at 7.44.03\u202fPM.png",
-    href: "#maison-eleara",
-    stats: "Place Vendôme Atelier • 18k Recycled Gold • Aurelia Torc & Drops",
-    tools: ["Figma", "React", "Tailwind CSS", "High-Precision Typography"],
-    deliverables: ["Fine Jewellery Boutique", "Atelier Concierge Interface", "Artisanal Archive Showcase"]
-  },
+    subtitle: "Short-Form Social Editing",
+  description: "Vertical edits for social platforms, shaped around strong openings, tight pacing, captions and music synchronisation.",
+  video: "Video Portfolio/Architech reel/3.mp4",
+  href: "#aether-ai",
+  stats: "Active Node Engine • Systemic Synthesis • Structural Research",
+  tools: ["React", "TypeScript", "Tailwind CSS", "AI Engine"],
+  deliverables: [
+    "Cognitive Workspace UI",
+    "Active Node Telemetry",
+    "Interactive Reasoning Canvas"
+  ]
+},
   {
     title: "Colour & Sound",
-    subtitle: "Colour Correction & Sound Design",
-    description: "Finishing workflow covering colour correction, audio cleanup, music synchronisation and final quality checks.",
-    image: "Landing Page Assest/Screenshot 2026-10-20 at 7.44.42\u202fPM.png",
-    src: "Landing Page Assest/Screenshot 2026-10-20 at 7.44.42\u202fPM.png",
-    href: "#eleara-campaign",
-    stats: "Campaign Edition Vol. IX • Sandstone Geology • Atelier Concierge",
-    tools: ["WebGL", "Three.js", "Tailwind CSS", "Smooth Scroll"],
-    deliverables: ["Campaign Lookbook Experience", "Private Salon Reservation Portal", "Sensory Art Direction"]
-  }
+    subtitle: "Short-Form Social Editing",
+  description: "Vertical edits for social platforms, shaped around strong openings, tight pacing, captions and music synchronisation.",
+  video: "Video Portfolio/5Celebrity reels/3.mp4",
+  href: "#aether-ai",
+  stats: "Active Node Engine • Systemic Synthesis • Structural Research",
+  tools: ["React", "TypeScript", "Tailwind CSS", "AI Engine"],
+  deliverables: [
+    "Cognitive Workspace UI",
+    "Active Node Telemetry",
+    "Interactive Reasoning Canvas"
+  ]
+},
 ];
 
 export function initWorksWheel(container, options = {}) {
@@ -155,14 +173,32 @@ export function initWorksWheel(container, options = {}) {
     face.style.willChange = "transform";
     face.style.transformOrigin = "center center";
 
-    const img = document.createElement("img");
-    img.src = item.image;
-    img.alt = item.title;
-    img.draggable = false;
-    img.className = "w-full h-full object-cover select-none pointer-events-none";
-    img.loading = "eager";
+const video = document.createElement("video");
 
-    face.appendChild(img);
+video.src = item.video;
+video.muted = true;
+video.defaultMuted = true;
+video.loop = true;
+video.autoplay = true;
+video.playsInline = true;
+video.preload = "auto";
+
+video.setAttribute("muted", "");
+video.setAttribute("autoplay", "");
+video.setAttribute("playsinline", "");
+
+video.className =
+  "w-full h-full object-cover select-none pointer-events-none";
+
+video.addEventListener("error", () => {
+  console.error("Video failed to load:", item.video, video.error);
+});
+
+face.appendChild(video);
+
+video.play().catch(error => {
+  console.warn("Video autoplay blocked:", item.video, error);
+});
 
     // Subtle gradient overlay for card readability
     const gradientOverlay = document.createElement("div");

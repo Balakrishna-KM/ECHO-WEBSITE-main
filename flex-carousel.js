@@ -3,54 +3,60 @@ import { Renderer, Program, Mesh, Triangle, Plane, Texture, RenderTarget } from 
 export const photo = (id) => `https://images.unsplash.com/${id}?w=1200&q=80&auto=format&fit=max`;
 
 export const DEFAULT_ITEMS = [
-  {
-    src: 'Project Images/Social Media Reel.png',
+{
+    // src: 'assets/about_bg.jpg',
+    video: 'Video Portfolio/Ai Reels/1.mp4',
     alt: 'Social Media Reel',
     title: 'Social Media Reel',
     subtitle: 'Short-Form Vertical Edit',
-    description: 'A placeholder project card for a short-form social edit. Replace this image and description with an actual reel sample.',
-    link: 'https://mochaandmiso.web.app/'
-  },
-  {
-    src: 'Project Images/YouTube Video.png',
-    alt: 'YouTube Video',
-    title: 'YouTube Video',
-    subtitle: 'Creator Content & Story Edit',
-    description: 'A placeholder project card for a YouTube edit. Add the real video link, editing scope and final thumbnail.',
-    link: 'https://echo-design-studio-ex.vercel.app/'
-  },
-  {
-    src: 'Project Images/Cinematic Film.png',
-    alt: 'Cinematic Film',
-    title: 'Cinematic Film',
-    subtitle: 'Cinematic Storytelling',
-    description: 'A placeholder project card for a cinematic or event film. Replace with an approved still from the finished edit.',
-    link: 'https://julianvance.vercel.app/'
-  },
-  {
-    src: 'Project Images/Promotional Video.png',
-    alt: 'Promotional Video',
-    title: 'Promotional Video',
-    subtitle: 'Brand & Product Promotion',
-    description: 'A placeholder project card for a promotional edit. Add the real campaign details and video link.',
-    link: 'https://echooo.web.app/'
-  },
-  {
-    src: 'Project Images/Motion Graphics.png',
-    alt: 'Motion Graphics',
-    title: 'Motion Graphics',
-    subtitle: 'Titles, Transitions & Animation',
-    description: 'A placeholder project card for motion graphics work. Replace with an actual animation or title sequence.',
-    link: 'https://jishnumondal.vercel.app/'
-  },
-  {
-    src: 'Project Images/Travel & Lifestyle Edit-Client Portfolio.png',
-    alt: 'Travel & Lifestyle Edit',
-    title: 'Travel & Lifestyle Edit',
-    subtitle: 'Travel, Lifestyle & Highlight Film',
-    description: 'A placeholder project card for a travel or lifestyle edit. Add the real footage and project description.',
-    link: 'https://sencruzo.web.app/'
-  }
+    description: 'Short-Form Vertical Edit',
+    link: ''
+},
+{
+    // src: 'Project Images/Social Media Reel.png',
+    video: 'Video Portfolio/7Food Reels/1.mp4',
+    alt: 'Social Media Reel',
+    title: 'Social Media Reel',
+    subtitle: 'Short-Form Vertical Edit',
+    description: 'Short-Form Vertical Edit',
+    link: ''
+},
+{
+    // src: 'Project Images/Social Media Reel.png',
+    video: 'Video Portfolio/Architech reel/1.mp4',
+    alt: 'Social Media Reel',
+    title: 'Social Media Reel',
+    subtitle: 'Short-Form Vertical Edit',
+    description: 'Short-Form Vertical Edit',
+    link: ''
+},
+{
+    // src: 'Project Images/Social Media Reel.png',
+    video: 'Video Portfolio/Podcast/clip 1 cut_1.mp4',
+    alt: 'Social Media Reel',
+    title: 'Social Media Reel',
+    subtitle: 'Short-Form Vertical Edit',
+    description: 'Short-Form Vertical Edit',
+    link: ''
+},
+{
+    // src: 'Project Images/Social Media Reel.png',
+    video: 'Video Portfolio/4Content Reels/1.mp4',
+    alt: 'Social Media Reel',
+    title: 'Social Media Reel',
+    subtitle: 'Short-Form Vertical Edit',
+    description: 'Short-Form Vertical Edit',
+    link: ''
+},
+{
+    // src: 'Project Images/Social Media Reel.png',
+    video: 'Video Portfolio/2Visual Effects reels/1.mp4',
+    alt: 'Social Media Reel',
+    title: 'Social Media Reel',
+    subtitle: 'Short-Form Vertical Edit',
+    description: 'Short-Form Vertical Edit',
+    link: ''
+},
 ];
 
 export const BEND_PRESETS = {
@@ -493,71 +499,148 @@ export function initFlexCarousel(container, options = {}) {
   const focus = { index: -1, pending: -1, t: 0, v: 0, target: 0 };
   let instances = [];
 
-  const loadSlot = (item, index) => {
-    const texture = new Texture(gl, {
-      generateMipmaps: true,
-      minFilter: gl.LINEAR_MIPMAP_LINEAR,
-      magFilter: gl.LINEAR,
-      anisotropy
-    });
-    const slot = {
-      item,
-      index,
-      texture,
-      aspect: 0.8,
-      loaded: false,
-      failed: false,
-      ready: 0,
-      color: [0.5, 0.5, 0.5],
-      image: [1, 1],
-      dispose: () => {}
-    };
-    const image = new Image();
-    image.crossOrigin = 'anonymous';
-    image.decoding = 'async';
-    image.onload = () => {
-      if (!alive || !slots.includes(slot)) return;
-      texture.image = image;
-      texture.update();
-      slot.image = [image.naturalWidth || 1, image.naturalHeight || 1];
-      slot.aspect = slot.image[0] / slot.image[1];
-      try {
-        const probe = document.createElement('canvas');
-        probe.width = 8;
-        probe.height = 8;
-        const ctx = probe.getContext('2d', { willReadFrequently: true });
-        if (ctx) {
-          ctx.drawImage(image, 0, 0, 8, 8);
-          const data = ctx.getImageData(0, 0, 8, 8).data;
-          const avg = [0, 0, 0];
-          for (let i = 0; i < data.length; i += 4) {
-            avg[0] += data[i];
-            avg[1] += data[i + 1];
-            avg[2] += data[i + 2];
-          }
-          slot.color = avg.map(v => v / 64 / 255);
-        }
-      } catch {
-        slot.color = [0.5, 0.5, 0.5];
-      }
-      slot.loaded = true;
+
+const loadSlot = (item, index) => {
+  const texture = new Texture(gl, {
+    generateMipmaps: false,
+    minFilter: gl.LINEAR,
+    magFilter: gl.LINEAR,
+    anisotropy
+  });
+
+  const slot = {
+    item,
+    index,
+    texture,
+    aspect: 0.8,
+    loaded: false,
+    failed: false,
+    ready: 0,
+    color: [0.5, 0.5, 0.5],
+    image: [1, 1],
+    dispose: () => {}
+  };
+
+  let media;
+  let videoFrameId = null;
+  let animationId = null;
+  let disposed = false;
+
+  const isVideo = Boolean(item.video);
+
+  const updateTexture = () => {
+    if (disposed || !alive || !slots.includes(slot)) return;
+
+    texture.image = media;
+    texture.update();
+
+    slot.image = [
+      media.videoWidth || media.naturalWidth || 1,
+      media.videoHeight || media.naturalHeight || 1
+    ];
+
+    slot.aspect = slot.image[0] / slot.image[1];
+    slot.loaded = true;
+    dirty = true;
+    start();
+  };
+
+  if (isVideo) {
+    media = document.createElement('video');
+
+media.muted = true;
+media.defaultMuted = true;
+media.loop = true;
+media.autoplay = true;
+media.playsInline = true;
+media.preload = 'auto';
+
+media.setAttribute('muted', '');
+media.setAttribute('autoplay', '');
+media.setAttribute('playsinline', '');
+media.src = item.video;
+
+    media.addEventListener('loadeddata', updateTexture, { once: true });
+
+    media.addEventListener('error', () => {
+      slot.failed = true;
       dirty = true;
       start();
+    });
+
+    const updateVideoFrame = () => {
+      if (disposed || !alive) return;
+
+      if (media.readyState >= 2 && !media.paused) {
+        texture.image = media;
+        texture.update();
+        dirty = true;
+        start();
+      }
+
+      if (media.requestVideoFrameCallback) {
+        videoFrameId = media.requestVideoFrameCallback(updateVideoFrame);
+      } else {
+        animationId = requestAnimationFrame(updateVideoFrame);
+      }
     };
-    image.onerror = () => {
-      if (!alive) return;
+
+   media.addEventListener('canplay', () => {
+  media.play().catch(error => {
+    console.warn('Video autoplay blocked:', error);
+  });
+}, { once: true });
+
+ media.load();
+
+    if (media.requestVideoFrameCallback) {
+      videoFrameId = media.requestVideoFrameCallback(updateVideoFrame);
+    } else {
+      animationId = requestAnimationFrame(updateVideoFrame);
+    }
+
+  } else {
+    media = new Image();
+    media.crossOrigin = 'anonymous';
+    media.decoding = 'async';
+
+    media.onload = updateTexture;
+
+    media.onerror = () => {
       slot.failed = true;
       dirty = true;
       start();
     };
-    image.src = item.src;
-    slot.dispose = () => {
-      image.onload = null;
-      image.onerror = null;
-      gl.deleteTexture(texture.texture);
-    };
-    return slot;
+
+    media.src = item.src;
+  }
+
+  slot.dispose = () => {
+    disposed = true;
+
+    if (videoFrameId !== null && media.cancelVideoFrameCallback) {
+      media.cancelVideoFrameCallback(videoFrameId);
+    }
+
+    if (animationId !== null) {
+      cancelAnimationFrame(animationId);
+    }
+
+    if (isVideo) {
+      media.pause();
+      media.removeAttribute('src');
+      media.load();
+    } else {
+      media.onload = null;
+      media.onerror = null;
+    }
+
+    gl.deleteTexture(texture.texture);
   };
+
+  return slot;
+};
+
 
   const setItems = (next) => {
     slots.forEach(slot => slot.dispose());

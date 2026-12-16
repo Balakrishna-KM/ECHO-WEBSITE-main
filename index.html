@@ -194,9 +194,77 @@
       transform: translateY(0);
       opacity: 1;
     }
+
+
+    /* ============================================================
+       ECHO CINEMATIC ENTRANCE — editorial text / portrait reveal
+       ============================================================ */
+    #echo-intro {
+      position: fixed; inset: 0; z-index: 99999; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: clamp(22px, 4vw, 58px); background: #f7f6f2; color: #111;
+      opacity: 1; visibility: visible; pointer-events: all;
+      transition: opacity 420ms cubic-bezier(.76,0,.24,1), visibility 420ms;
+    }
+    .echo-intro-top,.echo-intro-bottom { display:flex; justify-content:space-between; align-items:center; gap:18px; position:relative; z-index:3; }
+    .echo-intro-mark { font-size: clamp(20px,2.2vw,30px); font-weight:900; letter-spacing:-.08em; opacity:0; transform:translateY(18px); animation:echoRise 700ms cubic-bezier(.2,.8,.2,1) .25s forwards; }
+    .echo-dot { color:#999; }
+    .echo-intro-index,.echo-intro-bottom { font-size:9px; letter-spacing:.2em; font-weight:700; }
+    .echo-intro-index { opacity:0; animation:echoFade 600ms ease .55s forwards; }
+    .echo-intro-stage { position:absolute; inset:18% 0 17%; display:flex; align-items:center; justify-content:center; }
+    .echo-intro-word { position:absolute; z-index:2; font-size:clamp(48px,10.5vw,160px); line-height:.82; font-weight:900; letter-spacing:-.085em; white-space:nowrap; opacity:0; }
+    .echo-word-left { left:5%; transform:translateX(-8vw); animation:echoLeft 1s cubic-bezier(.16,1,.3,1) 1.05s forwards; }
+    .echo-word-right { right:5%; transform:translateX(8vw); animation:echoRight 1s cubic-bezier(.16,1,.3,1) 1.25s forwards; }
+    .echo-intro-portrait { position:relative; z-index:1; width:min(34vw,430px); aspect-ratio:480 / 580; height:auto; display:flex; align-items:flex-end; justify-content:center; opacity:0; transform:translateY(8vh) scale(.72); animation:echoPortrait 1.35s cubic-bezier(.16,1,.3,1) 1.45s forwards; }
+    .echo-intro-portrait img { width:100%; height:100%; object-fit:contain; object-position:center bottom; filter:grayscale(1); }
+    .echo-intro-rule { position:absolute; left:5%; right:5%; bottom:13%; height:1px; background:#d7d5cf; overflow:hidden; }
+    .echo-intro-rule span { display:block; height:100%; width:100%; background:#111; transform:scaleX(0); transform-origin:left; animation:echoLine 900ms cubic-bezier(.16,1,.3,1) 2.2s forwards; }
+    .echo-intro-bottom { opacity:0; animation:echoFade 700ms ease 2.45s forwards; }
+    @keyframes echoRise { to {opacity:1;transform:translateY(0)} }
+    @keyframes echoFade { to {opacity:1} }
+    @keyframes echoLeft { to {opacity:1;transform:translateX(0)} }
+    @keyframes echoRight { to {opacity:1;transform:translateX(0)} }
+    @keyframes echoPortrait { 45% {opacity:1} to {opacity:1;transform:translateY(0) scale(1)} }
+    @keyframes echoLine { to {transform:scaleX(1)} }
+    #echo-intro.echo-intro-leaving { opacity:0; visibility:hidden; pointer-events:none; }
+    .echo-intro-portrait.echo-portrait-flight {
+      animation:none !important; opacity:1 !important; z-index:100000;
+      transform-origin:top left; will-change:transform;
+      transition:transform 2400ms cubic-bezier(.16,1,.3,1);
+    }
+    #home .hero-portrait-mask img.echo-hero-hidden { opacity:0; }
+    #home .hero-portrait-mask img.echo-hero-visible { opacity:1; transition:opacity 220ms ease; }
+
+    @media(max-width:700px) {
+      #echo-intro { padding:22px; }
+      .echo-intro-stage { inset:22% 0 20%; }
+      .echo-intro-word { font-size:clamp(38px,13vw,82px); }
+      .echo-word-left { left:4%; top:18%; } .echo-word-right { right:4%; bottom:17%; }
+      .echo-intro-portrait { width:72vw; aspect-ratio:320 / 400; height:auto; }
+      .echo-intro-index { max-width:130px; text-align:right; line-height:1.6; }
+      .echo-intro-bottom { font-size:7px; letter-spacing:.12em; }
+      .echo-intro-rule { bottom:15%; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      #echo-intro { transition:none; }
+      .echo-intro-mark,.echo-intro-index,.echo-word-left,.echo-word-right,.echo-intro-portrait,.echo-intro-bottom,.echo-intro-rule span { animation:none; opacity:1; transform:none; }
+    }
+
   </style>
 </head>
 <body class="antialiased text-[#111] bg-[#FAFAFA]">
+
+  <!-- ECHO cinematic entrance: runs on every fresh page visit/reload -->
+  <div id="echo-intro" aria-hidden="true">
+    <div class="echo-intro-top"><span class="echo-intro-mark">ECHO<span class="echo-dot">.</span></span><span class="echo-intro-index">INDEPENDENT VIDEO EDITOR / VISUAL STORYTELLER</span></div>
+    <div class="echo-intro-stage">
+      <div class="echo-intro-word echo-word-left">CRAFTING</div>
+      <div class="echo-intro-portrait"><img src="assets/hero_portrait.png" alt="" /></div>
+      <div class="echo-intro-word echo-word-right">MOTION</div>
+    </div>
+    <div class="echo-intro-rule"><span></span></div>
+    <div class="echo-intro-bottom"><span>FROM RAW FOOTAGE</span><span>TO VISUAL STORIES</span></div>
+  </div>
 
   <!-- Notification Toast Container -->
   <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -307,7 +375,7 @@
       <div class="md:col-span-6 flex justify-center order-1 md:order-2 relative z-10 -mt-16 md:-mt-36">
         <div class="relative w-[320px] h-[400px] md:w-[480px] md:h-[580px] flex items-end justify-center hero-portrait-mask">
           <img src="assets/hero_portrait.png" 
-               alt="Video Editor — Portfolio Portrait" 
+               alt="Video Editor — Portfolio Portrait" class="echo-hero-hidden" 
                class="w-full h-full object-contain object-bottom pointer-events-none select-none transition-transform duration-700 hover:scale-[1.02]"
                onerror="this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuCcazn9gQbymIOQnywium-Vsjyj8kV2UoFlH63M0RX3nV0Z_2LZD-rugA9K0ORrfrFxJEkOBrlAyB0HWB8cm7KhZp-5sNgQuhXyGzJ9WmwvjEDhYw_g3BAr4A9j5phGh8JE5Rka_2e_B_o51jY55CQt5wfTPsFDGRvU2gaHKRu4gOOZD_FnQOszLiRDTh3La-RZzzHeFwfFY3XPZ9ikMq55oZ_xP2A95rzfUQE8WkHuIogtKLU-9zuSV9QywgCsVw4Btw'">
         </div>
@@ -1031,14 +1099,33 @@
       document.getElementById('modal-project-category').innerText = category;
       document.getElementById('modal-project-title').innerText = title;
       
-      let html = '';
-      if (data.src) {
-        html += `
-          <div class="w-full h-52 sm:h-64 rounded-2xl overflow-hidden border border-neutral-200/80 bg-neutral-100 shadow-inner">
-            <img src="${data.src}" alt="${data.alt || title}" class="w-full h-full object-cover object-top" />
-          </div>
-        `;
-      }
+     
+let html = '';
+
+if (data.video) {
+  html += `
+    <div class="w-full rounded-2xl overflow-hidden border border-neutral-200/80 bg-black shadow-inner">
+      <video
+        src="${encodeURI(data.video)}"
+        controls
+        autoplay
+        muted
+        playsinline
+        preload="metadata"
+        class="w-full max-h-[70vh] object-contain"
+      >
+        Your browser does not support video playback.
+      </video>
+    </div>
+  `;
+} else if (data.src) {
+  html += `
+    <div class="w-full h-52 sm:h-64 rounded-2xl overflow-hidden border border-neutral-200/80 bg-neutral-100 shadow-inner">
+      <img src="${data.src}" alt="${data.alt || title}" class="w-full h-full object-cover object-top" />
+    </div>
+  `;
+}
+
       if (data.description) {
         html += `<p class="text-neutral-600 leading-relaxed font-normal text-sm sm:text-base text-center max-w-xl mx-auto">${data.description}</p>`;
       }
@@ -1389,5 +1476,54 @@
   </script>
   <script type="module" src="./scroll-expand-media.js"></script>
   <script type="module" src="./experience-section.js"></script>
+
+  <script>
+    // Keep the portrait's proportions intact and ease it slowly into the real hero slot.
+    (() => {
+      const intro = document.getElementById('echo-intro');
+      const movingPortrait = intro?.querySelector('.echo-intro-portrait');
+      const heroImage = document.querySelector('#home .hero-portrait-mask img');
+      const heroSlot = document.querySelector('#home .hero-portrait-mask');
+      if (!intro || !movingPortrait || !heroImage || !heroSlot) return;
+
+      const finishIntro = () => {
+        heroImage.classList.remove('echo-hero-hidden');
+        heroImage.classList.add('echo-hero-visible');
+        intro.classList.add('echo-intro-leaving');
+        window.setTimeout(() => intro.remove(), 650);
+      };
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        finishIntro();
+        return;
+      }
+
+      // Wait until the text/portrait reveal has completed.
+      window.setTimeout(() => {
+        const from = movingPortrait.getBoundingClientRect();
+        const to = heroSlot.getBoundingClientRect();
+        if (!from.width || !from.height || !to.width || !to.height) {
+          finishIntro();
+          return;
+        }
+
+        // Use one uniform scale value: separate X/Y scales would stretch the face.
+        const scale = to.width / from.width;
+        const dx = to.left - from.left;
+       const dy = Math.abs(to.top - from.top);
+        movingPortrait.classList.add('echo-portrait-flight');
+        movingPortrait.style.transform = 'translate3d(0,0,0) scale(1)';
+        movingPortrait.style.willChange = 'transform';
+
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          movingPortrait.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`;
+        }));
+
+        // Reveal the matching hero image only after the slower portrait movement ends.
+        window.setTimeout(finishIntro, 2420);
+      }, 3850);
+    })();
+  </script>
+
 </body>
 </html>
